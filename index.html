@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моето Портфолио</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal:        #1a3a5c;
+      --teal-dark:   #0f2540;
+      --teal-light:  #2a5298;
+      --cream:       #f0f2f5;
+      --white:       #ffffff;
+      --text-dark:   #0f1d2e;
+      --gold:        #a8b8cc;
+      --shadow:      0 8px 32px rgba(15,37,64,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--teal);
+      box-shadow: var(--shadow);
+    }
+
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--white);
+      text-align: center;
+      letter-spacing: 0.08em;
+      padding: 22px 20px 10px;
+    }
+
+    nav { background: var(--teal-dark); padding: 0 40px; }
+    nav > ul { list-style: none; display: flex; flex-wrap: wrap; }
+    nav > ul > li { position: relative; }
+    nav > ul > li > a {
+      display: block; padding: 16px 28px;
+      color: var(--white); text-decoration: none;
+      font-size: 0.95rem; font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.25s, color 0.25s;
+      border-bottom: 3px solid transparent;
+    }
+    nav > ul > li > a:hover,
+    nav > ul > li:hover > a {
+      background: var(--teal);
+      border-bottom-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .submenu {
+      display: none; position: absolute;
+      top: 100%; left: 0; min-width: 230px;
+      background: var(--white);
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      list-style: none; z-index: 200;
+      border-radius: 0 0 10px 10px; overflow: hidden;
+    }
+    nav > ul > li:hover .submenu { display: block; animation: fadeDown 0.2s ease; }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .submenu li a {
+      display: block; padding: 12px 22px;
+      color: var(--teal-dark); text-decoration: none;
+      font-size: 0.9rem; font-weight: 400;
+      transition: background 0.2s, padding-left 0.2s, color 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .submenu li a:hover {
+      background: var(--cream); color: var(--teal);
+      padding-left: 30px; border-left-color: var(--gold);
+    }
+    .submenu li + li { border-top: 1px solid #e8e8e8; }
+    nav > ul > li > a::after { content: ' ▾'; font-size: 0.7em; opacity: 0.7; }
+
+    main {
+      margin-top: 130px;
+      padding: 60px 6% 120px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    article {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(8,143,143,0.10);
+      transition: transform 0.35s cubic-bezier(.23,1,.32,1), box-shadow 0.35s;
+      border-top: 4px solid var(--teal);
+    }
+    article:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow);
+    }
+    .card-img-wrap {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      min-height: 120px;
+    }
+    .card-icon { font-size: 4rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2)); }
+    .card-body { padding: 28px 26px 26px; }
+    .card-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--teal-dark); margin-bottom: 10px;
+    }
+    .card-body p { font-size: 0.9rem; line-height: 1.7; color: #555; }
+
+    .welcome {
+      grid-column: 1 / -1;
+      background: linear-gradient(120deg, var(--teal) 0%, var(--teal-dark) 100%);
+      border-radius: 20px; padding: 52px 50px;
+      color: var(--white);
+      display: flex; align-items: center; gap: 40px;
+      box-shadow: var(--shadow); border-top: none;
+    }
+    .welcome:hover { transform: none; box-shadow: var(--shadow); }
+    .welcome-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 900; margin-bottom: 14px; color: var(--white);
+    }
+    .welcome-text p {
+      font-size: 1rem; line-height: 1.8;
+      opacity: 0.88; color: var(--white); max-width: 600px;
+    }
+    .welcome-avatar { font-size: 6rem; flex-shrink: 0; }
+
+    .card-link-overlay {
+      display: inline-block; margin-top: 18px;
+      padding: 9px 22px; background: var(--teal);
+      color: var(--white); border-radius: 50px;
+      font-size: 0.85rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .card-link-overlay:hover { background: var(--teal-dark); transform: scale(1.04); }
+
+    footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--teal-dark);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 12px 20px; font-size: 0.82rem;
+      letter-spacing: 0.03em; z-index: 100;
+    }
+    footer span { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      nav > ul { flex-direction: column; }
+      .submenu { position: static; border-radius: 0; box-shadow: none; }
+      nav > ul > li:hover .submenu { animation: none; }
+      main { margin-top: 180px; padding: 30px 4% 100px; }
+      .welcome { flex-direction: column; gap: 20px; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-title">Моето Портфолио</div>
+    <nav>
+      <ul>
+        <li class="dropdown">
+          <a href="#">Кино &amp; Анимация</a>
+          <ul class="submenu">
+            <li><a href="kino.html">🎬 Кино</a></li>
+            <li><a href="operatorstvo.html">🎥 Операторство</a></li>
+            <li><a href="animacionna-rejisura.html">🎞️ Анимационна режисура</a></li>
+            <li><a href="kompyutarna-animaciya.html">💻 Компютърна анимация</a></li>
+            <li><a href="kompyutarna-grafika.html">🖥️ Компютърна графика</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#">Изкуство &amp; Дизайн</a>
+          <ul class="submenu">
+            <li><a href="izobrazitelno-izkustvo.html">🎨 Изобразително изкуство</a></li>
+            <li><a href="istoriya-na-izkustvoto.html">🏛️ История на изкуството</a></li>
+            <li><a href="multimediyni-tehnologii.html">📡 Мултимедийни технологии</a></li>
+            <li><a href="ueb-dizajn.html">🌐 Уеб дизайн</a></li>
+            <li><a href="fotografiya.html">📷 Фотография</a></li>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="portfolio.html">За мен</a>
+          <ul class="submenu" style="min-width:180px">
+            <li><a href="kontakti.html">📬 Контакти</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <article class="welcome">
+      <div class="welcome-avatar">🎓</div>
+      <div class="welcome-text">
+        <h2>Добре дошли в моето портфолио!</h2>
+        <p>Тук можете да разгледате моите проекти и творби в областта на киното, анимацията, изобразителното изкуство и дигиталния дизайн. Използвайте менюто по-горе или картите по-долу, за да навигирате между различните раздели.</p>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="banner-kino.png" alt="Кино банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>🎬</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Кино</h2>
+        <p>Проекти и разработки в областта на кинорежисурата и кинопроизводството.</p>
+        <a class="card-link-overlay" href="kino.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="banner-animaciya.png" alt="Компютърна анимация банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>💻</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Компютърна анимация</h2>
+        <p>3D анимации, рендери и дигитални артове, създадени с модерни инструменти.</p>
+        <a class="card-link-overlay" href="kompyutarna-animaciya.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="banner-izkustvo.png" alt="Изобразително изкуство банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>🎨</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Изобразително изкуство</h2>
+        <p>Рисунки, живопис и миксмедийни творби от различни периоди на моето обучение.</p>
+        <a class="card-link-overlay" href="izobrazitelno-izkustvo.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="banner-ueb.png" alt="Уеб дизайн банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>🌐</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Уеб дизайн</h2>
+        <p>Уебсайтове и интерфейси, проектирани с внимание към детайла и потребителското изживяване.</p>
+        <a class="card-link-overlay" href="ueb-dizajn.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="banner-operatorstvo.png" alt="Операторство" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>🎥</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Операторство</h2>
+        <p>Видеозаснемане, светлинни схеми и операторски техници.</p>
+        <a class="card-link-overlay" href="operatorstvo.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="animacionna revisura.png" alt="Анимационна режисура банер" style="width:100%;height:120px;object-fit:cover;display:block;">
+      </div>
+      <div class="card-body">
+        <h2>Анимационна режисура</h2>
+        <p>Режисура на анимационни филми — storyboard, аниматик и завършен продукт.</p>
+        <a class="card-link-overlay" href="animacionna-rejisura.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="cinema graphics.png" alt="Компютърна графика банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>🖥️</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Компютърна графика</h2>
+        <p>Дигитална илюстрация, 2D графика и визуална комуникация.</p>
+        <a class="card-link-overlay" href="kompyutarna-grafika.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="ii na izkustwoto.png" alt="История на изкуството банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>🏛️</span>'">
+      </div>
+      <div class="card-body">
+        <h2>История на изкуството</h2>
+        <p>Световни художествени стилове, периоди и движения от праисторията до днес.</p>
+        <a class="card-link-overlay" href="istoriya-na-izkustvoto.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="predpechat.png" alt="Мултимедийни технологии банер" style="width:100%;height:120px;object-fit:cover;display:block;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'card-icon\'>📡</span>'">
+      </div>
+      <div class="card-body">
+        <h2>Мултимедийни технологии</h2>
+        <p>Дигитални медии, интерактивно съдържание и мултимедийни инсталации.</p>
+        <a class="card-link-overlay" href="multimediyni-tehnologii.html">Разгледай →</a>
+      </div>
+    </article>
+
+    <article>
+      <div class="card-img-wrap">
+        <img src="animacionna revisura.png" alt="Фотография банер" style="width:100%;height:120px;object-fit:cover;display:block;">
+      </div>
+      <div class="card-body">
+        <h2>Фотография</h2>
+        <p>Портретна, пейзажна и улична фотография — моментите, уловени през обектива.</p>
+        <a class="card-link-overlay" href="fotografiya.html">Разгледай →</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    Изработил: <span>Аспарух Соколов</span> &nbsp;|&nbsp; Всички права запазени <span>©</span> 2026 г.
+  </footer>
+
+</body>
+</html>
